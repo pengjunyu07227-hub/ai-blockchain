@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工业 AI 可信协同链</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark">ITC</span>
+        <div>
+          <strong>可信协同链</strong>
+          <small>Industrial AI Trust Chain</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#overview" class="active">总览</a>
+        <a href="#identity">身份准入</a>
+        <a href="#asset">资产确权</a>
+        <a href="#tee">TEE 沙箱</a>
+        <a href="#audit">审计日志</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ChainMaker / DID / NFT / TEE / Audit</p>
+          <h1>工业 AI 资产可信协同控制台</h1>
+        </div>
+        <div class="actions">
+          <button id="refreshButton" type="button" title="重新运行演示流程">刷新演示</button>
+          <span id="statusPill" class="status-pill">等待数据</span>
+        </div>
+      </header>
+
+      <section id="overview" class="metrics" aria-label="链路指标">
+        <article>
+          <span>链高度</span>
+          <strong id="ledgerHeight">--</strong>
+          <small id="consensus">TBFT</small>
+        </article>
+        <article>
+          <span>审计事件</span>
+          <strong id="eventCount">--</strong>
+          <small>链上存证</small>
+        </article>
+        <article>
+          <span>TEE 证明</span>
+          <strong id="attestation">--</strong>
+          <small id="teeHardware">--</small>
+        </article>
+        <article>
+          <span>质检决策</span>
+          <strong id="decision">--</strong>
+          <small id="defectCount">--</small>
+        </article>
+      </section>
+
+      <section class="workflow" aria-label="业务流程">
+        <div class="section-title">
+          <h2>五阶段业务链路</h2>
+          <span id="integrityBadge">完整性校验中</span>
+        </div>
+        <div id="stageRail" class="stage-rail"></div>
+      </section>
+
+      <section class="grid two">
+        <div id="identity" class="panel">
+          <div class="section-title">
+            <h2>可信身份准入</h2>
+            <span>DID + VC</span>
+          </div>
+          <div id="participants" class="stack"></div>
+        </div>
+
+        <div id="asset" class="panel">
+          <div class="section-title">
+            <h2>工业资产 NFT</h2>
+            <span>IPFS CID 映射</span>
+          </div>
+          <div class="asset-card">
+            <div class="asset-head">
+              <div>
+                <small>Token ID</small>
+                <strong id="tokenId">--</strong>
+              </div>
+              <span class="tag">AI_MODEL</span>
+            </div>
+            <dl>
+              <dt>资产名称</dt>
+              <dd id="assetName">--</dd>
+              <dt>CID</dt>
+              <dd id="assetCid">--</dd>
+              <dt>元数据哈希</dt>
+              <dd id="metadataHash">--</dd>
+              <dt>当前控制权</dt>
+              <dd id="assetOwner">--</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid two">
+        <div id="tee" class="panel">
+          <div class="section-title">
+            <h2>TEE 隐私计算</h2>
+            <span>远程证明 + 隔离执行</span>
+          </div>
+          <div class="tee-layout">
+            <div class="ring" id="confidenceRing"><span>--</span></div>
+            <dl>
+              <dt>TEE 节点</dt>
+              <dd id="teeId">--</dd>
+              <dt>Measurement</dt>
+              <dd id="measurement">--</dd>
+              <dt>结果哈希</dt>
+              <dd id="resultHash">--</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">
+            <h2>自动化结算</h2>
+            <span>签名验证通过</span>
+          </div>
+          <div class="settlement">
+            <div>
+              <span>访问权限授予</span>
+              <strong id="accessGranted">--</strong>
+            </div>
+            <div>
+              <span>结算交易</span>
+              <strong id="settlementTx">--</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="audit" class="panel">
+        <div class="section-title">
+          <h2>链上审计时间线</h2>
+          <span>不可篡改事件证据链</span>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

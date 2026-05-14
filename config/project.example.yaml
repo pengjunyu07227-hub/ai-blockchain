@@ -1,0 +1,46 @@
+chain:
+  framework: ChainMaker
+  consensus: TBFT
+  organizations:
+    - name: lead-enterprise-a
+      role: CHAIN_OWNER
+    - name: algorithm-vendor-b
+      role: ALGORITHM_VENDOR
+    - name: auditor-c
+      role: AUDITOR
+
+crypto:
+  algorithms:
+    signature: SM2
+    digest: SM3
+    symmetric: SM4
+  hsm:
+    enabled: true
+    vendor: certified-commercial-hsm
+    key_rotation_days: 180
+
+storage:
+  type: IPFS
+  gateway: http://127.0.0.1:5001
+  pinning: true
+
+tee:
+  supported_hardware:
+    - Intel SGX
+    - Phytium TrustZone
+  attestation_policy:
+    require_measurement_whitelist: true
+    require_quote_signature: true
+
+edge:
+  protocols:
+    - MQTT
+    - OPC-UA
+  encryption_before_upload: true
+
+ai:
+  runtime: PyTorch
+  reference_models:
+    - YOLO
+    - ResNet
+
